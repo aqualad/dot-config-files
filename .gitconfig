@@ -40,5 +40,5 @@ enabled = 1
 [push]
 default = current
 
-[blame]
-ignoreRevsFile = .git-blame-ignore-revs
+# [blame]
+# ignoreRevsFile = .git-blame-ignore-revs
