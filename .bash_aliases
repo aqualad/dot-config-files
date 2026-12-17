@@ -4,6 +4,10 @@ if which colordiff > /dev/null; then alias diff="colordiff --side-by-side --supp
 
 # Cmd line utility for managing CircuitPython microcontroller devices
 if test -e "/mnt/c/Users/aqualad/AppData/Local/Programs/Python/Python311/Scripts/circup.exe"; then alias circup="/mnt/c/Users/aqualad/AppData/Local/Programs/Python/Python311/Scripts/circup.exe"; fi
+
+## TODO(BD): Put a condition around this so it doesn't break non-linux ##
+alias ls='ls --color --group-directories-first'
+
 # New helpful commands
 alias dirsizes='ls | du -chd 1 | sort'
 alias chrome="open -a 'Google Chrome.app'"
@@ -20,6 +24,7 @@ alias network-restart="sudo ifconfig en6 down && echo 'Restarting...' && sleep 2
 alias ls-sleep='pmset -g log|grep -e " Sleep  " -e " Wake  "'
 
 # Programming helpers
+alias dc="docker compose"
 alias docker-emu-reset="docker run --rm --privileged aptman/qus -- -r"
 alias docker-emu-x86_64="docker-emu-reset && docker run --rm --privileged aptman/qus -s -- -p x86_64"
 alias docker-login="docker login -u aqualad --password $DOCKER_ACCESS_TOKEN"
