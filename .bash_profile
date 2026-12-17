@@ -44,5 +44,13 @@ test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shel
 # Load aliases
 source ~/.bash_aliases
 
+# Auto-create and activate default Python virtual environment
+if test ! -e "$HOME/.venvs/default"; then
+    echo "Creating default virtual environment..."
+    python3 -m venv "$HOME/.venvs/default"
+fi
+
+test -e "${HOME}/.venvs/default/bin/activate" && VIRTUAL_ENV_DISABLE_PROMPT=1 source "$HOME/.venvs/default/bin/activate"
+
 # Eternal Bash History (Keep at the bottom of the file)
 test -e "${HOME}/git/dot-config-files/scripts/bash_profile_helpers/force_eternal_history.sh" && source "${HOME}/git/dot-config-files/scripts/bash_profile_helpers/force_eternal_history.sh"
