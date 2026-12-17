@@ -2,6 +2,8 @@
 if which gls > /dev/null; then alias ls='gls --color=auto --group-directories-first'; fi
 if which colordiff > /dev/null; then alias diff="colordiff --side-by-side --suppress-common-lines"; fi
 
+# Cmd line utility for managing CircuitPython microcontroller devices
+if test -e "/mnt/c/Users/aqualad/AppData/Local/Programs/Python/Python311/Scripts/circup.exe"; then alias circup="/mnt/c/Users/aqualad/AppData/Local/Programs/Python/Python311/Scripts/circup.exe"; fi
 # New helpful commands
 alias dirsizes='ls | du -chd 1 | sort'
 alias chrome="open -a 'Google Chrome.app'"
